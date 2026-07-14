@@ -17,9 +17,11 @@ await esbuild.build({
 
 let html = readFileSync(join(__dirname, 'index.html'), 'utf8')
 html = html
-  .replace('<script type="module" src="/src/main.jsx">', '<script src="/main.js">')
-  .replace('</title>', '</title>\n    <link rel="stylesheet" href="/main.css" />')
+  .replace('<script type="module" src="/src/main.jsx">', '<script src="main.js">')
+  .replace('</title>', '</title>\n    <link rel="stylesheet" href="main.css" />')
   .replace('<link rel="icon" type="image/svg+xml" href="/favicon.svg" />', '')
 writeFileSync(join(__dirname, 'dist/index.html'), html)
+
+writeFileSync(join(__dirname, 'dist/.nojekyll'), '')
 
 console.log('Build complete → dist/')
