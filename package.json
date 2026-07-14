@@ -1,0 +1,20 @@
+{
+  "name": "fortunewheel",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node dev.mjs",
+    "build": "node build.mjs",
+    "preview": "node -e \"import('http').then(m=>{const s=m.createServer((r,q)=>{const{readFileSync:e,existsSync:t}=require('fs'),{join:n}=require('path');let o='/root/fortunewheel/dist'+(r.url==='/'?'/index.html':r.url);t(o)?(q.writeHead(200,{'Content-Type':{'html':'text/html','.js':'application/javascript','.css':'text/css'}[o.slice(o.lastIndexOf('.'))]||'text/plain'}),q.end(e(o))):(q.writeHead(404),q.end('not found'))});s.listen(4173,()=>console.log('Preview: http://localhost:4173'))})\""
+  },
+  "dependencies": {
+    "lucide-react": "^1.24.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7"
+  },
+  "devDependencies": {
+    "esbuild": "^0.21.5",
+    "vite": "^5.4.21"
+  }
+}
